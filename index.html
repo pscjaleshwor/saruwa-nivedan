@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>सरुवा सहमति निवेदन - लोक सेवा आयोग</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif; }
+    body { margin: 0; background: #f3f5f9; color: #1a202c; padding: 20px; }
+    .container { max-width: 920px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    h1 { text-align: center; color: #0f3d73; margin-top: 0; font-size: 24px; }
+    .subtitle { text-align: center; color: #4a5568; margin-bottom: 24px; font-size: 14px; }
+    .section-title { background: #eaf1fb; color: #0f3d73; padding: 8px 12px; border-left: 4px solid #0f3d73; font-weight: bold; margin: 22px 0 12px; border-radius: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #2d3748; }
+    input, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 14px; }
+    textarea { resize: vertical; min-height: 60px; }
+    .req { color: #e53e3e; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    button { padding: 10px 18px; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: #0f3d73; color: #fff; }
+    .btn-success { background: #1e7e34; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .note-box { background: #fffbeb; border: 1px solid #fcd34d; padding: 12px; border-radius: 6px; font-size: 13px; margin: 14px 0; color: #92400e; }
+    .status-msg { margin-top: 14px; padding: 12px; border-radius: 6px; display: none; font-weight: 600; }
+    .status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; }
+    .checkbox-row input { width: auto; margin-top: 4px; }
+
+    /* A4 Preview & Print (सुरुको सफा लेआउट + ३-कोलम निवेदक विवरण + १-पेज फिट) */
+    #previewSection { display: none; margin-top: 28px; border-top: 2px dashed #cbd5e1; padding-top: 24px; }
+    .a4-page {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 14mm 16mm;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #000;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+    .a4-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+    .a4-header-date { font-weight: 600; white-space: nowrap; }
+    .a4-subject { text-align: center; font-weight: bold; font-size: 14.5px; margin: 10px 0; text-decoration: underline; }
+    .a4-sec-label { font-weight: bold; margin: 8px 0 4px; font-size: 13px; }
+    .a4-table { width: 100%; border-collapse: collapse; margin: 2px 0 10px; font-size: 12.5px; }
+    .a4-table th, .a4-table td { border: 1px solid #000; padding: 4px 7px; text-align: left; vertical-align: top; }
+    .a4-table th { background: #f1f5f9; }
+
+    /* निवेदकको विवरण ३ कोलममा */
+    .a4-applicant-box {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      margin-top: 10px;
+      background: #fff;
+    }
+    .a4-applicant-title { font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+    .a4-applicant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 14px;
+      font-size: 12.5px;
+    }
+    .a4-sign-line { margin-top: 10px; padding-top: 6px; border-top: 1px dashed #64748b; font-weight: 600; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm 8mm;
+      }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      .no-print { display: none !important; }
+      .container { box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      #previewSection { display: block !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+      .a4-page {
+        border: none !important;
+        padding: 2mm 3mm !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        font-size: 12px !important;
+        line-height: 1.32 !important;
+      }
+      .a4-top-row { margin-bottom: 6px !important; }
+      .a4-subject { margin: 6px 0 !important; font-size: 13.5px !important; }
+      .a4-page p { margin: 5px 0 !important; }
+      .a4-sec-label { margin: 6px 0 3px !important; font-size: 12px !important; }
+      .a4-table { margin: 2px 0 7px !important; font-size: 11.5px !important; }
+      .a4-table th, .a4-table td { padding: 3px 6px !important; }
+      .a4-applicant-box { padding: 6px 8px !important; margin-top: 7px !important; }
+      .a4-applicant-grid { gap: 4px 10px !important; font-size: 11.5px !important; }
+      .a4-sign-line { margin-top: 7px !important; padding-top: 4px !important; }
+      table, tr, .a4-applicant-box { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="no-print">
+    <h1>लोक सेवा आयोग — सरुवा सहमति निवेदन</h1>
+    <div class="subtitle">फाराम भर्दा विवरणहरू तपाईंको ब्राउजरमा स्वतः सेभ (Autosave) भएर बस्छन्। सब्मिट गर्नुअघि प्रिन्ट गरी हस्ताक्षर गरेर अपलोड गर्नु अनिवार्य छ।</div>
+
+    <form id="saruwaForm">
+      <div class="grid-2">
+        <div>
+          <label>मिति (वि.सं. - जस्तै: २०८३-०९-०९) <span class="req">*</span></label>
+          <input type="text" id="date" placeholder="२०८३-०९-०९" required>
+        </div>
+      </div>
+
+      <div class="section-title">क. हालसम्म काम गरेका कार्यालयहरूको विवरणहरू (क्रमागत पछिल्लो आधारमा)</div>
+      <div id="officesContainer"></div>
+
+      <div class="section-title">ख. शैक्षिक योग्यता लगायत अन्य विवरणहरू</div>
+      <div class="grid-2">
+        <div>
+          <label>१. शैक्षिक योग्यता <span class="req">*</span></label>
+          <textarea id="education" required></textarea>
+        </div>
+        <div>
+          <label>२. स्थायी ठेगाना / हालको ठेगाना <span class="req">*</span></label>
+          <textarea id="address" required></textarea>
+        </div>
+        <div>
+          <label>३. हालको पदमा नियुक्ति मिति (वि.सं.) <span class="req">*</span></label>
+          <input type="text" id="appointmentDate" placeholder="२०८०-०४-०१" required>
+        </div>
+        <div>
+          <label>४. जन्म मिति (वि.सं.) <span class="req">*</span></label>
+          <input type="text" id="dob" placeholder="२०५०-०१-१५" required>
+        </div>
+        <div>
+          <label>५. कम्प्युटर सम्बन्धी तालिम / अनुभव</label>
+          <textarea id="computerSkill"></textarea>
+        </div>
+        <div>
+          <label>६. विशेष दक्षता</label>
+          <textarea id="specialSkill"></textarea>
+        </div>
+      </div>
+
+      <div class="section-title">ग. आयोगमा सरुवा भएपश्‍चात् पदस्थापन हुन चाहेको कार्यालयहरू</div>
+      <div class="grid-2">
+        <div>
+          <label>१. प्राथमिकता १ <span class="req">*</span></label>
+          <input type="text" id="pref1" required>
+        </div>
+        <div>
+          <label>२. प्राथमिकता २</label>
+          <input type="text" id="pref2">
+        </div>
+        <div>
+          <label>३. प्राथमिकता ३</label>
+          <input type="text" id="pref3">
+        </div>
+      </div>
+
+      <div class="section-title">घ. निवेदकको विवरण तथा घोषणा</div>
+      <div class="grid-2">
+        <div>
+          <label>कर्मचारीको नाम, थर <span class="req">*</span></label>
+          <input type="text" id="name" required>
+        </div>
+        <div>
+          <label>पद <span class="req">*</span></label>
+          <input type="text" id="post" required>
+        </div>
+        <div>
+          <label>कर्मचारी संकेत नं. <span class="req">*</span></label>
+          <input type="text" id="empId" required>
+        </div>
+        <div>
+          <label>मोबाइल नं. <span class="req">*</span></label>
+          <input type="text" id="mobile" required>
+        </div>
+        <div>
+          <label>हालको कार्यालय <span class="req">*</span></label>
+          <input type="text" id="currentOffice" required>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="declaration" required>
+        <label for="declaration" style="font-weight:normal;">यसमा लेखिएको बेहोरा ठीक साँचो छ; झुट्टा ठहरे कानूनबमोजिम सजाय भोग्न तयार छु।</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="generatePreview()">निवेदन तयार गर्नुहोस् / प्रिन्ट पूर्वावलोकन</button>
+        <button type="button" class="btn-danger" onclick="clearDraft()">फाराम खाली गर्नुहोस्</button>
+      </div>
+
+      <div class="note-box">
+        <strong>हस्ताक्षरित निवेदन अपलोड गर्नुहोस् (सब्मिट गर्न अनिवार्य):</strong><br>
+        १. पहिले माथिको बटन थिचेर A4 निवेदन प्रिन्ट (वा PDF सेभ) गर्नुहोस्।<br>
+        २. दस्तखत गर्ने ठाउँमा हस्ताक्षर गरी स्क्यान वा स्पष्ट फोटो खिच्नुहोस् (अधिकतम 5MB)।<br>
+        ३. तलको बक्सबाट फाइल छानेपछि मात्र <strong>सब्मिट गर्नुहोस्</strong> बटन चल्नेछ।
+      </div>
+
+      <div>
+        <label>हस्ताक्षर गरिएको निवेदन (PDF / JPG / PNG, अधिकतम 5MB) <span class="req">*</span></label>
+        <input type="file" id="signedFile" accept=".pdf,.jpg,.jpeg,.png">
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="submitBtn" class="btn-success" disabled>सब्मिट गर्नुहोस्</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+
+  <!-- A4 Print Preview -->
+  <div id="previewSection">
+    <div class="no-print" style="text-align:center; margin-bottom:14px;">
+      <button type="button" class="btn-primary" onclick="window.print()">प्रिन्ट / PDF सेभ गर्नुहोस्</button>
+    </div>
+    <div class="a4-page" id="a4Content"></div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHMUHfQg1Qf524ftAfCYLv_AK_fnqYb8lMRZFynIDzpFCTef9W31Z-59yU-rcl6APfPw/exec';
+  const STORAGE_KEY = 'psc_saruwa_draft_v1';
+  const nepNums = ['१', '२', '३', '४'];
+
+  const officesContainer = document.getElementById('officesContainer');
+  for (let i = 1; i <= 4; i++) {
+    const req = i === 1 ? 'required' : '';
+    const star = i === 1 ? '<span class="req">*</span>' : '';
+    officesContainer.innerHTML += `
+      <div class="grid-4">
+        <div><label>कार्यालय ${nepNums[i-1]} - नाम ${star}</label><input type="text" id="office_${i}_name" ${req}></div>
+        <div><label>पद ${star}</label><input type="text" id="office_${i}_post" ${req}></div>
+        <div><label>सेवा/समूह/उपसमूह ${star}</label><input type="text" id="office_${i}_service" ${req}></div>
+        <div><label>श्रेणी ${star}</label><input type="text" id="office_${i}_grade" ${req}></div>
+      </div>`;
+  }
+
+  function getFormData() {
+    const offices = [];
+    for (let i = 1; i <= 4; i++) {
+      offices.push({
+        office: document.getElementById(`office_${i}_name`).value.trim(),
+        post: document.getElementById(`office_${i}_post`).value.trim(),
+        service: document.getElementById(`office_${i}_service`).value.trim(),
+        grade: document.getElementById(`office_${i}_grade`).value.trim()
+      });
+    }
+    return {
+      date: document.getElementById('date').value.trim(),
+      offices,
+      education: document.getElementById('education').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      appointmentDate: document.getElementById('appointmentDate').value.trim(),
+      dob: document.getElementById('dob').value.trim(),
+      computerSkill: document.getElementById('computerSkill').value.trim(),
+      specialSkill: document.getElementById('specialSkill').value.trim(),
+      preferredOffices: [
+        document.getElementById('pref1').value.trim(),
+        document.getElementById('pref2').value.trim(),
+        document.getElementById('pref3').value.trim()
+      ],
+      name: document.getElementById('name').value.trim(),
+      post: document.getElementById('post').value.trim(),
+      empId: document.getElementById('empId').value.trim(),
+      mobile: document.getElementById('mobile').value.trim(),
+      currentOffice: document.getElementById('currentOffice').value.trim()
+    };
+  }
+
+  function saveDraft() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormData()));
+  }
+
+  function loadDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const d = JSON.parse(raw);
+      document.getElementById('date').value = d.date || '';
+      if (d.offices) {
+        d.offices.forEach((o, idx) => {
+          const i = idx + 1;
+          document.getElementById(`office_${i}_name`).value = o.office || '';
+          document.getElementById(`office_${i}_post`).value = o.post || '';
+          document.getElementById(`office_${i}_service`).value = o.service || '';
+          document.getElementById(`office_${i}_grade`).value = o.grade || '';
+        });
+      }
+      document.getElementById('education').value = d.education || '';
+      document.getElementById('address').value = d.address || '';
+      document.getElementById('appointmentDate').value = d.appointmentDate || '';
+      document.getElementById('dob').value = d.dob || '';
+      document.getElementById('computerSkill').value = d.computerSkill || '';
+      document.getElementById('specialSkill').value = d.specialSkill || '';
+      if (d.preferredOffices) {
+        document.getElementById('pref1').value = d.preferredOffices[0] || '';
+        document.getElementById('pref2').value = d.preferredOffices[1] || '';
+        document.getElementById('pref3').value = d.preferredOffices[2] || '';
+      }
+      document.getElementById('name').value = d.name || '';
+      document.getElementById('post').value = d.post || '';
+      document.getElementById('empId').value = d.empId || '';
+      document.getElementById('mobile').value = d.mobile || '';
+      document.getElementById('currentOffice').value = d.currentOffice || '';
+    } catch (e) {}
+  }
+
+  function clearDraft() {
+    if (!confirm('के तपाईं फाराममा भरिएका सबै विवरण मेटाउन चाहनुहुन्छ?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('saruwaForm').reset();
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('previewSection').style.display = 'none';
+  }
+
+  document.getElementById('saruwaForm').addEventListener('input', saveDraft);
+  loadDraft();
+
+  document.getElementById('signedFile').addEventListener('change', function () {
+    const file = this.files[0];
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('statusMsg');
+    status.style.display = 'none';
+    if (!file) { btn.disabled = true; return; }
+    if (file.size > 5 * 1024 * 1024) {
+      status.className = 'status-msg status-err';
+      status.textContent = 'फाइलको साइज 5MB भन्दा सानो हुनुपर्छ।';
+      status.style.display = 'block';
+      this.value = '';
+      btn.disabled = true;
+      return;
+    }
+    btn.disabled = false;
+  });
+
+  function generatePreview() {
+    const d = getFormData();
+    const officeRows = d.offices.map((o, i) => `
+      <tr>
+        <td style="width:6%;">${nepNums[i]}.</td>
+        <td>${o.office || '&nbsp;'}</td>
+        <td>${o.post || '&nbsp;'}</td>
+        <td>${o.service || '&nbsp;'}</td>
+        <td>${o.grade || '&nbsp;'}</td>
+      </tr>`).join('');
+
+    document.getElementById('a4Content').innerHTML = `
+      <div class="a4-top-row">
+        <div>
+          <strong>श्रीमान् सचिवज्यू,</strong><br>
+          लोक सेवा आयोग, केन्द्रीय कार्यालय,<br>
+          कमलपोखरी, काठमाडौं।
+        </div>
+        <div class="a4-header-date">मितिः- ${d.date || '....................'}</div>
+      </div>
+
+      <div class="a4-subject">विषयः- सरुवा सहमति पाऊँ।</div>
+      <p>
+        महोदय,<br>
+        यस आयोग वा आयोग अन्तर्गतको कार्यालयमा सरुवा भई सेवा गर्न इच्छा भएकोले सो अवसर पाउन मेरो देहाय बमोजिमको विवरणहरू सहित सरुवा सहमतिको लागि यो निवेदन पेश गरेको छु।
+      </p>
+
+      <div class="a4-sec-label">क. हालसम्म काम गरेका कार्यालयहरूको विवरणहरू (क्रमागत पछिल्लो आधारमा)</div>
+      <table class="a4-table">
+        <thead>
+          <tr><th>क्र.सं.</th><th>कार्यालयहरू</th><th>पद</th><th>सेवा/समूह/उपसमूह</th><th>श्रेणी</th></tr>
+        </thead>
+        <tbody>${officeRows}</tbody>
+      </table>
+
+      <div class="a4-sec-label">ख. शैक्षिक योग्यता लगायत अन्य विवरणहरू</div>
+      <table class="a4-table">
+        <tbody>
+          <tr><td style="width:6%;">१.</td><td style="width:36%;">शैक्षिक योग्यता</td><td>${d.education || '&nbsp;'}</td></tr>
+          <tr><td>२.</td><td>स्थायी ठेगाना / हालको ठेगाना</td><td>${d.address || '&nbsp;'}</td></tr>
+          <tr><td>३.</td><td>हालको पदमा नियुक्ति मिति</td><td>${d.appointmentDate || '&nbsp;'}</td></tr>
+          <tr><td>४.</td><td>जन्म मिति</td><td>${d.dob || '&nbsp;'}</td></tr>
+          <tr><td>५.</td><td>कम्प्युटर सम्बन्धी तालिम/अनुभव</td><td>${d.computerSkill || '&nbsp;'}</td></tr>
+          <tr><td>६.</td><td>विशेष दक्षता</td><td>${d.specialSkill || '&nbsp;'}</td></tr>
+        </tbody>
+      </table>
+
+      <div class="a4-sec-label">ग. आयोगमा सरुवा भएपश्‍चात् पदस्थापन हुन चाहेको कार्यालयहरूः</div>
+      <table class="a4-table">
+        <tbody>
+          <tr><td style="width:6%;">१.</td><td>${d.preferredOffices[0] || '&nbsp;'}</td></tr>
+          <tr><td>२.</td><td>${d.preferredOffices[1] || '&nbsp;'}</td></tr>
+          <tr><td>३.</td><td>${d.preferredOffices[2] || '&nbsp;'}</td></tr>
+        </tbody>
+      </table>
+
+      <p>यसमा लेखिएको बेहोरा ठीक साँचो छ; झुट्टा ठहरे कानूनबमोजिम सजाय भोग्न तयार छु।</p>
+
+      <div class="a4-applicant-box">
+        <div class="a4-applicant-title">निवेदकको विवरण</div>
+        <div class="a4-applicant-grid">
+          <div><strong>नाम, थरः-</strong> ${d.name || '......................'}</div>
+          <div><strong>पदः-</strong> ${d.post || '......................'}</div>
+          <div><strong>कर्मचारी संकेत नं.:-</strong> ${d.empId || '......................'}</div>
+          <div><strong>मोबाइल नं.:-</strong> ${d.mobile || '......................'}</div>
+          <div style="grid-column: span 2;"><strong>कार्यालयः-</strong> ${d.currentOffice || '............................................'}</div>
+        </div>
+        <div class="a4-sign-line">दस्तखतः- ..........................................</div>
+      </div>`;
+
+    document.getElementById('previewSection').style.display = 'block';
+    document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.getElementById('saruwaForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const fileInput = document.getElementById('signedFile');
+    const file = fileInput.files[0];
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('statusMsg');
+
+    if (!file) return;
+    btn.disabled = true;
+    btn.textContent = 'पठाउँदैछ... कृपया प्रतीक्षा गर्नुहोस्';
+    status.style.display = 'none';
+
+    const reader = new FileReader();
+    reader.onload = async function () {
+      const base64Data = reader.result.split(',')[1];
+      const payload = {
+        ...getFormData(),
+        fileName: file.name,
+        fileMimeType: file.type || 'application/pdf',
+        fileBase64: base64Data
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        status.className = 'status-msg status-ok';
+        status.textContent = 'तपाईंको सरुवा सहमति निवेदन सफलतापूर्वक दर्ता भयो।';
+        status.style.display = 'block';
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        status.className = 'status-msg status-err';
+        status.textContent = 'पठाउँदा समस्या आयो। कृपया इन्टरनेट जाँच गरी पुनः प्रयास गर्नुहोस्।';
+        status.style.display = 'block';
+        btn.disabled = false;
+      } finally {
+        btn.textContent = 'सब्मिट गर्नुहोस्';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+
+</body>
+</html>
