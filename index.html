@@ -8,7 +8,7 @@
     * { box-sizing: border-box; font-family: 'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif; }
     body { margin: 0; background: #f3f5f9; color: #1a202c; padding: 20px; }
     .container { max-width: 920px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-    h1 { text-align: center; color: #0f3d73; margin-top: 0; font-size: 24px; }
+    h1 { text-align: center; color: #0f3d73; margin-top: 0; font-size: 24px; line-height: 1.35; letter-spacing: 0.2px; }
     .subtitle { text-align: center; color: #4a5568; margin-bottom: 24px; font-size: 14px; }
     .section-title { background: #eaf1fb; color: #0f3d73; padding: 8px 12px; border-left: 4px solid #0f3d73; font-weight: bold; margin: 22px 0 12px; border-radius: 4px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -28,7 +28,7 @@
     .status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .status-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; }
-    .checkbox-row input { width: auto; margin-top: 4px; }
+    .checkbox-row input { width: auto; margin-top: 4px; cursor: pointer; }
 
     /* A4 Preview & Print (सुरुको सफा लेआउट + ३-कोलम निवेदक विवरण + १-पेज फिट) */
     #previewSection { display: none; margin-top: 28px; border-top: 2px dashed #cbd5e1; padding-top: 24px; }
@@ -186,7 +186,7 @@
 
       <div class="checkbox-row">
         <input type="checkbox" id="declaration" required>
-        <label for="declaration" style="font-weight:normal;">यसमा लेखिएको बेहोरा ठीक साँचो छ; झुट्टा ठहरे कानूनबमोजिम सजाय भोग्न तयार छु।</label>
+        <label for="declaration" style="font-weight:normal;">यसमा लेखिएको बेहोरा ठीक साँचो छ; झुट्टा ठहरे कानूनबमोजिम सजाय भोग्न तयार छु। <span class="req">*</span></label>
       </div>
 
       <div class="btn-row">
@@ -415,10 +415,19 @@
 
   document.getElementById('saruwaForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    const declaration = document.getElementById('declaration');
     const fileInput = document.getElementById('signedFile');
     const file = fileInput.files[0];
     const btn = document.getElementById('submitBtn');
     const status = document.getElementById('statusMsg');
+
+    if (!declaration.checked) {
+      status.className = 'status-msg status-err';
+      status.textContent = '"यसमा लेखिएको बेहोरा ठीक साँचो छ..." मा टिक (चेक) लगाएपछि मात्र सब्मिट गर्नुहोस्।';
+      status.style.display = 'block';
+      declaration.focus();
+      return;
+    }
 
     if (!file) return;
     btn.disabled = true;
