@@ -804,22 +804,20 @@
                 payload[key] = value;
             });
 
-            try {
-                const response = await fetch(APPS_SCRIPT_URL, {
+           try {
+                await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
-                const result = await response.json();
 
-                if (result.status === 'success') {
-                    fileStatus.style.color = '#065f46';
-                    fileStatus.textContent = `तपाईंको निवेदन सफलतापूर्वक दर्ता भएको छ। दर्ता नं.: ${result.regNo} (तपाईंको इमेल ${payload.appEmail} मा विवरण पठाइएको छ।)`;
-                } else {
-                    throw new Error(result.message || 'अपलोड असफल भयो।');
-                }
+                // no-cors मोडमा ब्राउजरले रेस्पोन्स भित्रको JSON नदेखाउने भएकाले अनुरोध पठाइएको मानिन्छ
+                fileStatus.style.color = '#065f46';
+                fileStatus.textContent = `तपाईंको निवेदन र फाइल पठाइएको छ। कृपया आफ्नो इमेल (${payload.appEmail}) मा दर्ता नं. सहितको सूचना जाँच गर्नुहोस्।`;
             } catch (err) {
                 fileStatus.style.color = '#dc2626';
-                fileStatus.textContent = 'त्रुटि: ' + err.message + ' (Google Apps Script URL जाँच गर्नुहोस्)';
+                fileStatus.textContent = 'त्रुटि: ' + err.message + ' (इन्टरनेट वा Apps Script URL जाँच गर्नुहोस्)';
             } finally {
                 uploadBtn.disabled = false;
             }
